@@ -1,0 +1,43 @@
+ion-content {
+  --background: #f4f5f8;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+}
+
+.logo-section {
+  margin-bottom: 2rem;
+  
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0;
+    color: var(--ion-color-primary);
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+  
+  ion-icon {
+    font-size: 80px;
+  }
+}
+
+ion-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.footer-info {
+  margin-top: 2rem;
+  color: var(--ion-color-medium);
+}

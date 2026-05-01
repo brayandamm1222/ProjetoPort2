@@ -1,0 +1,7 @@
+{
+  "name": "controle-chamados",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

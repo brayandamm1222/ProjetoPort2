@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Menu Principal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="welcome-section ion-padding">
+    <h2>Olá, Administrador!</h2>
+    <p>Bem-vindo ao sistema de controle de chamados.</p>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="stat-card" color="primary" routerLink="/ticket-list">
+          <ion-card-content>
+            <ion-icon name="list-outline"></ion-icon>
+            <h3>{{ summary.total }}</h3>
+            <p>Total de Chamados</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6">
+        <ion-card class="stat-card" color="warning" routerLink="/ticket-list">
+          <ion-card-content>
+            <ion-icon name="time-outline"></ion-icon>
+            <h3>{{ summary.open }}</h3>
+            <p>Chamados Abertos</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list lines="none" class="ion-padding">
+    <ion-list-header>
+      <ion-label>Ações Rápidas</ion-label>
+    </ion-list-header>
+
+    <ion-item button routerLink="/ticket-create" class="action-item">
+      <ion-icon slot="start" name="add-circle" color="primary"></ion-icon>
+      <ion-label>Novo Chamado</ion-label>
+    </ion-item>
+
+    <ion-item button routerLink="/tech-create" class="action-item">
+      <ion-icon slot="start" name="person-add" color="secondary"></ion-icon>
+      <ion-label>Novo Técnico</ion-label>
+    </ion-item>
+
+    <ion-item button routerLink="/summary" class="action-item">
+      <ion-icon slot="start" name="pie-chart" color="tertiary"></ion-icon>
+      <ion-label>Ver Relatórios</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

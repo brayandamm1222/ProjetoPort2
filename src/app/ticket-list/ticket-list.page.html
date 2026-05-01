@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Lista de Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/ticket-create">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-searchbar placeholder="Buscar chamados..."></ion-searchbar>
+
+  <ion-list lines="inset">
+    <ion-item *ngFor="let ticket of tickets" [routerLink]="['/ticket-detail', ticket.id]" button detail="false">
+      <ion-label>
+        <div class="ticket-header">
+          <span class="ticket-id">#{{ ticket.id }}</span>
+          <ion-badge [color]="getStatusColor(ticket.status)">{{ ticket.status }}</ion-badge>
+        </div>
+        <h2>{{ ticket.title }}</h2>
+        <p>{{ ticket.customerName }} - {{ ticket.category }}</p>
+        <div class="ticket-footer">
+          <ion-note>{{ ticket.updatedAt | date:'dd/MM/yyyy HH:mm' }}</ion-note>
+          <ion-badge [color]="getPriorityColor(ticket.priority)" mode="ios" class="priority-badge">
+            {{ ticket.priority }}
+          </ion-badge>
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/ticket-create">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <div *ngIf="tickets.length === 0" class="ion-text-center ion-padding">
+    <ion-icon name="document-text-outline" size="large" color="medium"></ion-icon>
+    <p>Nenhum chamado encontrado.</p>
+  </div>
+</ion-content>

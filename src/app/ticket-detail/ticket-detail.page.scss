@@ -1,0 +1,61 @@
+.header-info {
+  margin-bottom: 20px;
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 10px 0 5px;
+  }
+  .ticket-meta {
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.timeline {
+  padding: 10px 0;
+}
+
+.timeline-item {
+  display: flex;
+  margin-bottom: 20px;
+  position: relative;
+  
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 20px;
+    bottom: -20px;
+    width: 1px;
+    background: #ccc;
+  }
+}
+
+.timeline-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ccc;
+  margin-right: 15px;
+  margin-top: 5px;
+  flex-shrink: 0;
+  z-index: 1;
+  
+  &.Aberto { background: var(--ion-color-warning); }
+  &.Em\ Atendimento { background: var(--ion-color-primary); }
+  &.Concluído { background: var(--ion-color-success); }
+  &.Cancelado { background: var(--ion-color-danger); }
+}
+
+.timeline-content {
+  flex: 1;
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+  }
+}

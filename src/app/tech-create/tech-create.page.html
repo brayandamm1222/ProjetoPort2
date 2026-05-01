@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tech-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">Nome Completo *</ion-label>
+      <ion-input [(ngModel)]="tech.name" placeholder="Nome do técnico"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Email *</ion-label>
+      <ion-input type="email" [(ngModel)]="tech.email" placeholder="email@empresa.com"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Especialidade</ion-label>
+      <ion-select [(ngModel)]="tech.specialty" placeholder="Selecione">
+        <ion-select-option value="Redes">Redes</ion-select-option>
+        <ion-select-option value="Hardware">Hardware</ion-select-option>
+        <ion-select-option value="Software">Software</ion-select-option>
+        <ion-select-option value="Infraestrutura">Infraestrutura</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Status</ion-label>
+      <ion-select [(ngModel)]="tech.status">
+        <ion-select-option value="Ativo">Ativo</ion-select-option>
+        <ion-select-option value="Inativo">Inativo</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="onSave()">
+      Salvar Cadastro
+    </ion-button>
+  </div>
+</ion-content>

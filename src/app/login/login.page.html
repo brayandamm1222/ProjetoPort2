@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+  <div class="login-container">
+    <div class="logo-section">
+      <ion-icon name="build-outline" size="large" color="primary"></ion-icon>
+      <h1>TechSupport</h1>
+      <p>Controle de Chamados Técnicos</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input type="email" [(ngModel)]="email" placeholder="email@exemplo.com"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-label position="stacked">Senha</ion-label>
+          <ion-input type="password" [(ngModel)]="password" placeholder="********"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" class="ion-margin-top" (click)="onLogin()">
+          Entrar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+    
+    <div class="footer-info">
+      <p>Acesso Administrativo</p>
+      <small>Use admin@tech.com / admin123</small>
+    </div>
+  </div>
+</ion-content>

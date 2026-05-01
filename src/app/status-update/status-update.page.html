@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="ticket" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Chamado #{{ ticket.id }}</ion-card-subtitle>
+      <ion-card-title>{{ ticket.title }}</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">Novo Status</ion-label>
+      <ion-select [(ngModel)]="newStatus">
+        <ion-select-option value="Aberto">Aberto</ion-select-option>
+        <ion-select-option value="Em Atendimento">Em Atendimento</ion-select-option>
+        <ion-select-option value="Concluído">Concluído</ion-select-option>
+        <ion-select-option value="Cancelado">Cancelado</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Técnico Responsável</ion-label>
+      <ion-select [(ngModel)]="assignedTechId">
+        <ion-select-option *ngFor="let tech of technicians" [value]="tech.id">
+          {{ tech.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Comentário/Observação *</ion-label>
+      <ion-textarea [(ngModel)]="comment" rows="4" placeholder="O que foi feito ou qual o motivo da mudança?"></ion-textarea>
+    </ion-item>
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="onUpdate()">
+      Salvar Atualização
+    </ion-button>
+  </div>
+</ion-content>

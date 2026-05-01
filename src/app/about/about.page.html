@@ -1,0 +1,30 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Sobre</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <div class="about-container">
+    <ion-icon name="build-outline" size="large" color="primary" class="about-logo"></ion-icon>
+    <h1>Controle de Chamados</h1>
+    <p>Versão {{ version }}</p>
+
+    <ion-card>
+      <ion-card-content>
+        <p>Este aplicativo foi desenvolvido para facilitar a gestão de atendimentos técnicos em empresas de tecnologia.</p>
+        <p>Desenvolvido por: <strong>{{ developer }}</strong></p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="tech-stack">
+      <h3>Tecnologias Utilizadas</h3>
+      <ion-chip color="primary">Ionic</ion-chip>
+      <ion-chip color="secondary">Angular</ion-chip>
+      <ion-chip color="tertiary">TypeScript</ion-chip>
+    </div>
+  </div>
+</ion-content>

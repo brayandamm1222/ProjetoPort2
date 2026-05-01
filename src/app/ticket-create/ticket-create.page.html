@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/ticket-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">Título do Chamado *</ion-label>
+      <ion-input [(ngModel)]="ticket.title" placeholder="Ex: Monitor piscando"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Descrição Detalhada</ion-label>
+      <ion-textarea [(ngModel)]="ticket.description" rows="4" placeholder="Descreva o problema..."></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Categoria</ion-label>
+      <ion-select [(ngModel)]="ticket.category" placeholder="Selecione">
+        <ion-select-option value="Redes">Redes</ion-select-option>
+        <ion-select-option value="Hardware">Hardware</ion-select-option>
+        <ion-select-option value="Software">Software</ion-select-option>
+        <ion-select-option value="Acesso">Acesso</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Prioridade</ion-label>
+      <ion-select [(ngModel)]="ticket.priority">
+        <ion-select-option value="Baixa">Baixa</ion-select-option>
+        <ion-select-option value="Média">Média</ion-select-option>
+        <ion-select-option value="Alta">Alta</ion-select-option>
+        <ion-select-option value="Crítica">Crítica</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item-divider>
+      <ion-label>Informações do Cliente</ion-label>
+    </ion-item-divider>
+
+    <ion-item>
+      <ion-label position="stacked">Nome do Cliente/Setor *</ion-label>
+      <ion-input [(ngModel)]="ticket.customerName" placeholder="Quem solicitou?"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Contato</ion-label>
+      <ion-input [(ngModel)]="ticket.customerContact" placeholder="Ramal ou Email"></ion-input>
+    </ion-item>
+
+    <ion-item-divider>
+      <ion-label>Atribuição</ion-label>
+    </ion-item-divider>
+
+    <ion-item>
+      <ion-label position="stacked">Técnico Responsável</ion-label>
+      <ion-select [(ngModel)]="ticket.technicianId" placeholder="Opcional">
+        <ion-select-option *ngFor="let tech of technicians" [value]="tech.id">
+          {{ tech.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="onSave()">
+      Criar Chamado
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Resumo dos Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="summary-container">
+    <div class="total-section">
+      <h2>Total de Chamados</h2>
+      <div class="total-number">{{ summary.total }}</div>
+    </div>
+
+    <ion-list lines="none">
+      <ion-item class="stat-item open">
+        <ion-label>
+          <h3>Abertos</h3>
+          <p>{{ summary.open }} chamados</p>
+          <ion-progress-bar color="warning" [value]="getPercentage(summary.open) / 100"></ion-progress-bar>
+        </ion-label>
+        <ion-note slot="end">{{ getPercentage(summary.open) }}%</ion-note>
+      </ion-item>
+
+      <ion-item class="stat-item in-progress">
+        <ion-label>
+          <h3>Em Atendimento</h3>
+          <p>{{ summary.inProgress }} chamados</p>
+          <ion-progress-bar color="primary" [value]="getPercentage(summary.inProgress) / 100"></ion-progress-bar>
+        </ion-label>
+        <ion-note slot="end">{{ getPercentage(summary.inProgress) }}%</ion-note>
+      </ion-item>
+
+      <ion-item class="stat-item completed">
+        <ion-label>
+          <h3>Concluídos</h3>
+          <p>{{ summary.completed }} chamados</p>
+          <ion-progress-bar color="success" [value]="getPercentage(summary.completed) / 100"></ion-progress-bar>
+        </ion-label>
+        <ion-note slot="end">{{ getPercentage(summary.completed) }}%</ion-note>
+      </ion-item>
+
+      <ion-item class="stat-item cancelled">
+        <ion-label>
+          <h3>Cancelados</h3>
+          <p>{{ summary.cancelled }} chamados</p>
+          <ion-progress-bar color="danger" [value]="getPercentage(summary.cancelled) / 100"></ion-progress-bar>
+        </ion-label>
+        <ion-note slot="end">{{ getPercentage(summary.cancelled) }}%</ion-note>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

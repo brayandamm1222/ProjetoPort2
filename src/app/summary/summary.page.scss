@@ -1,0 +1,35 @@
+.total-section {
+  text-align: center;
+  padding: 2rem 0;
+  background: var(--ion-color-light);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  
+  h2 {
+    font-size: 1.2rem;
+    color: var(--ion-color-medium);
+    margin-bottom: 0.5rem;
+  }
+  
+  .total-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--ion-color-primary);
+  }
+}
+
+.stat-item {
+  margin-bottom: 1rem;
+  --padding-start: 0;
+  
+  h3 {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  ion-progress-bar {
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+}

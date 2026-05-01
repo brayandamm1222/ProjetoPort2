@@ -1,0 +1,29 @@
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ticket-id {
+  font-weight: 700;
+  color: var(--ion-color-medium);
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 4px 0;
+}
+
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.priority-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+}

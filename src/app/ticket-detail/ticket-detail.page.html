@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/ticket-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+    <ion-buttons slot="end" *ngIf="ticket">
+      <ion-button [routerLink]="['/status-update', ticket.id]">
+        Atualizar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="ticket" class="ion-padding">
+  <div class="header-info">
+    <ion-badge [color]="getStatusColor(ticket.status)">{{ ticket.status }}</ion-badge>
+    <h1>{{ ticket.title }}</h1>
+    <p class="ticket-meta">ID #{{ ticket.id }} | {{ ticket.category }} | {{ ticket.priority }}</p>
+  </div>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Descrição</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      {{ ticket.description }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list lines="full">
+    <ion-list-header>
+      <ion-label>Informações</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label>
+        <h3>Cliente</h3>
+        <p>{{ ticket.customerName }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h3>Contato</h3>
+        <p>{{ ticket.customerContact }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h3>Técnico</h3>
+        <p>{{ ticket.technicianName || 'Não atribuído' }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h3>Criado em</h3>
+        <p>{{ ticket.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list-header class="ion-margin-top">
+    <ion-label>Histórico de Status</ion-label>
+  </ion-list-header>
+  <div class="timeline">
+    <div class="timeline-item" *ngFor="let h of ticket.statusHistory">
+      <div class="timeline-dot" [class]="h.status"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <strong>{{ h.status }}</strong>
+          <small>{{ h.date | date:'dd/MM HH:mm' }}</small>
+        </div>
+        <p>{{ h.comment }}</p>
+        <small>Por: {{ h.updatedBy }}</small>
+      </div>
+    </div>
+  </div>
+</ion-content>
